@@ -1,0 +1,46 @@
+
+# HDO PRO SERVICES - PWA Management Application Development Prompt
+
+## Project Overview
+Build a professional, secure, and mobile-first Progressive Web App (PWA) called "HDO PRO SERVICES" to manage government document clearing services.
+
+## Tech Stack
+- Frontend: Next.js (App Router), Tailwind CSS, and shadcn/ui.
+- Backend/Database: Supabase (PostgreSQL + Auth + Storage).
+- Design System: Gold (#D4AF37) and Black theme (Primary logo: https://www.imghippo.com/i/xLzg2118qck.png).
+
+## Core Requirements & Features
+
+### 1. PWA & Mobile Experience
+- Implement manifest.json and service-worker.js to enable "Add to Home Screen" functionality.
+- Design a mobile-first UI using a bottom navigation bar for quick access (Dashboard, Companies, Employees, Invoices).
+- Ensure persistent login sessions using the Supabase auth helpers already initialized.
+
+### 2. Smart Expiry Dashboard & Alerts
+- Dashboard must prominently display an "Expiry Watchlist".
+- Automated Alert Logic: Implement a system (via Supabase Edge Functions or Cron) to trigger browser-based push notifications:
+    - First notification: 3 days before document expiry.
+    - Second notification: 1 day before document expiry.
+
+### 3. Management Modules
+- Companies: CRUD (Name, Logo, Description).
+- Employees: Manage employees linked to specific companies.
+- Documents: Secure upload system using Supabase Storage (Private Buckets).
+- Metadata stored in PostgreSQL: Document Name, Expiry Date, Document Type.
+
+### 4. Finance Module
+- Service Management: CRUD for services and prices.
+- Invoicing: Simple invoice generator to track received vs. paid amounts.
+- Export functionality: Enable PDF/Excel export for invoices and document lists.
+
+### 5. Security & UI
+- Sleek, minimalist, professional aesthetic consistent with the logo colors.
+- Secure private storage (signed URLs for document access).
+- Confirmations for all delete operations to prevent accidental data loss.
+
+## Implementation Steps
+1. Use the existing Supabase client setup (utils/supabase).
+2. Build the responsive Dashboard with the Expiry Watchlist.
+3. Implement the Push Notification logic for the 3-day and 1-day triggers.
+4. Create CRUD interfaces for Companies, Employees, Documents, and Invoices with a clean, professional aesthetic.
+5. Configure PWA settings for offline access and home-screen installation.

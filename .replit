@@ -1,0 +1,81 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "API Server"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "HDO PRO Frontend"
+
+[[workflows.workflow]]
+name = "API Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=8080 pnpm --filter @workspace/api-server run dev"
+waitForPort = 8080
+
+[[workflows.workflow]]
+name = "HDO PRO Frontend"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=25643 BASE_PATH=/ pnpm --filter @workspace/hdo-pro run dev"
+waitForPort = 25643
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 25643
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+CUSTOM_DATABASE_URL = "postgresql://postgres:[Abohdoo1870016]@db.ptxoumzhazqdzbhjrocg.supabase.co:5432/postgres"
+SUPABASE_URL = "https://ptxoumzhazqdzbhjrocg.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY = "sb_secret_23bx5Erd_OF-_s-1Qo4fnQ_w679TzoN"
+SUPABASE_ANON_KEY = "sb_publishable_YIA5HSA0kHyMZakrQsb6gg_6ZWrAts8"
+ADMIN_PASSWORD = "HDO@2024"
